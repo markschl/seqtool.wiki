@@ -1,0 +1,14 @@
+Replaces the contents of sequence IDs, descriptions or sequences.
+
+```
+Usage:
+    seqtool set [options][-p <prop>...][-l <list>...] [<input>...]
+    seqtool set (-h | --help)
+    seqtool set --help-vars
+
+Options:
+    -i, --id <expr>     New ID (variables allowed)
+    -d, --desc <expr>   New description (variables allowed)
+    -s, --seq <expr>    New sequence (variables allowed)
+```
+
