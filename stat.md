@@ -11,6 +11,8 @@ Options:
                         is not necessary.
 ```
 
+[See this page](opts) for the options common to all commands.
+
 ## Description
 This command is equivalent to 'seqtool pass --to-txt <stats>', but
 variable prefixes (s:) are not necessary. Example:

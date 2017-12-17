@@ -2,7 +2,7 @@ Return a random subset of sequences.
 
 ```
 Usage:
-    seqtool sample [options][-p <prop>...][-l <list>...] [<input>...]
+    seqtool sample [options] [<input>...]
     seqtool sample (-h | --help)
     seqtool sample --help-vars
 
@@ -14,4 +14,6 @@ Options:
     -s, --seed <s>      Use this seed to make the sampling reproducible.
                         Useful e.g. for randomly selecting from paired end reads.
 ```
+
+[See this page](opts) for the options common to all commands.
 

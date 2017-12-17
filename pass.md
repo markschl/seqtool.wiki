@@ -3,10 +3,12 @@ and/or setting properties.
 
 ```
 Usage:
-    seqtool (pass|.) [options][-p <prop>...][-l <list>...] [<input>...]
+    seqtool (pass|.) [options] [<input>...]
     seqtool (pass|.) (-h | --help)
     seqtool (pass|.) --help-vars
 ```
+
+[See this page](opts) for the options common to all commands.
 
 ## Description
 Simple conversions can be done using the `pass` command, although every

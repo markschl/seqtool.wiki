@@ -1,19 +1,21 @@
-This command searches for patterns in sequences or ids/descriptions
-and replaces them by <replacement>. Approximative searches
-are not possible, use 'match' for this.
+This command does fast search and replace for patterns in sequences
+or ids/descriptions.
 
 ```
 Usage:
-    seqtool replace [options][-p <prop>...][-l <list>...] <pattern> <replacement> [<input>...]
+    seqtool replace [options] <pattern> <replacement> [<input>...]
     seqtool replace (-h | --help)
     seqtool replace --help-vars
 
 Options:
+    <replacement>       Replacement string, cannot contain variables.
     -i, --id            Replace in IDs instead of sequences
     -d, --desc          Replace in descriptions
     -r, --regex         Interpret <pattern> as regular expression
     -t, --threads <N>   Number of threads [default: 1]
 ```
+
+[See this page](opts) for the options common to all commands.
 
 ## Description
 Example: Conversion of RNA to DNA by replacing all occurrences of `U` with `T`:

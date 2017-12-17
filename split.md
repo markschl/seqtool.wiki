@@ -3,7 +3,7 @@ criteria.
 
 ```
 Usage:
-    seqtool split [options][-p <prop>...][-l <list>...] [<input>...]
+    seqtool split [options] [<input>...]
     seqtool split (-h | --help)
     seqtool split --help-vars
 
@@ -14,6 +14,8 @@ Options:
     -k, --key <key>     Any key/path which can contain variables.
     -a, --autoparents   Automatically create all parent directories found in -k
 ```
+
+[See this page](opts) for the options common to all commands.
 
 ## Description
 Immagine this FASTA file (`input.fa`):

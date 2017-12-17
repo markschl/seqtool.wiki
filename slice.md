@@ -2,7 +2,7 @@ Get a slice of the sequences within a defined range.
 
 ```
 Usage:
-    seqtool slice [options][-p <prop>...][-l <list>...] [<input>...]
+    seqtool slice [options] [<input>...]
     seqtool slice (-h | --help)
     seqtool slice --help-vars
 
@@ -11,4 +11,6 @@ Options:
                         equivalent to -r '..<n>'
     -r, --range <rng>   Range in form 'start..end' or '..end' or 'start..'
 ```
+
+[See this page](opts) for the options common to all commands.
 

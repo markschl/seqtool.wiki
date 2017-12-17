@@ -4,7 +4,7 @@ masking). Reverting soft masking is also possible.
 
 ```
 Usage:
-    seqtool mask [options][-p <prop>...][-l <list>...] <ranges> [<input>...]
+    seqtool mask [options] <ranges> [<input>...]
     seqtool mask (-h | --help)
     seqtool mask --help-vars
 
@@ -19,6 +19,8 @@ Options:
                         from the masked sequence.
     -0                  Interpret range as 0-based, with the end not included.
 ```
+
+[See this page](opts) for the options common to all commands.
 
 ## Description
 Masking ranges are 1-based, using negative numbers means that the number is relative to the sequence end (see [the explanation of ranges](ranges)

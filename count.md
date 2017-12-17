@@ -1,5 +1,5 @@
-This command counts the number of sequences and prints the number to STDOUT. Optionally,
-Advanced grouping of sequences is possible by supplying or more key strings containing
+This command counts the number of sequences and prints the number to STDOUT. Advanced 
+grouping of sequences is possible by supplying or more key strings containing
 variables (-k).
 
 ```
@@ -15,6 +15,8 @@ Options:
     -n, --no-int        Don't print intervals when using the 'n:<interval>:<key> syntax',
                         instead only upper limits (e.g. '5' instead of '(1,5]')
 ```
+
+[See this page](opts) for the options common to all commands.
 
 ## Description
 By default, the count command will return the global count for all files in the
