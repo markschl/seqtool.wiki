@@ -2,7 +2,7 @@ Trims sequences to a given range.
 
 ```
 Usage:
-  seqtool trim [options] <range> [<input>...]
+  seqtool trim [options][-a <attr>...][-l <list>...] <range> [<input>...]
   seqtool trim (-h | --help)
   seqtool trim --help-vars
 
@@ -29,6 +29,7 @@ r_primer=TCCTCCGCTTATTGATATGC
 
 seqtool trim -- "${#f_primer} .. -${#r_primer}" input.fa > output.fa
 ```
+
 **Note:** Since the last primer base should not be included, we use
 the `-e/--exclude` option.
 
@@ -42,7 +43,7 @@ to [bedtools getfasta](http://bedtools.readthedocs.io/en/latest/content/tools/ge
 ```bash
 seqtool trim -l coordinates.bed -0 {l:2}..{l:3} input.fa > output.fa
 # instead of -0 we could also use a math expression:
-seqtool trim -l coordinates.bed -0 '{{l:2 + 1}}..{l:3}' input.fa > output.fa
+seqtool trim -l coordinates.bed '{{l:2 + 1}}..{l:3}' input.fa > output.fa
 ```
 
 It is also possible to directly use the output of the [find](find) command,
@@ -55,7 +56,7 @@ _input.fa_ (N is a placeholder):
 NGATGAAGAACGYAGYRAANNNNNNNNNNNNNNNNNNNTCCTCCGCTTATTGATATGCN
 ```
 
-Looking for primers, storing the result in properties using the
+Looking for primers, storing the result in attributes using the
 `f:drange` variable (for dot range):
 
 ```bash
@@ -77,7 +78,7 @@ NGATGAAGAACGYAGYRAANNNNNNNNNNNNNNNNNNNTCCTCCGCTTATTGATATGCN
 Now we can use this range for trimming:
 
 ```bash
-seqtool trim -e '{p:f_end}..{p:r_start}' primer_search.fa > no_primers.fa
+seqtool trim -e '{a:f_end}..{a:r_start}' primer_search.fa > no_primers.fa
 ```
 
 _no\_primers.fa:_

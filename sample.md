@@ -2,7 +2,7 @@ Return a random subset of sequences.
 
 ```
 Usage:
-    seqtool sample [options] [<input>...]
+    seqtool sample [options][-a <attr>...][-l <list>...] [<input>...]
     seqtool sample (-h | --help)
     seqtool sample --help-vars
 

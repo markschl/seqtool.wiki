@@ -1,9 +1,9 @@
 This command is useful for converting from one format to another
-and/or setting properties.
+and/or setting attributes.
 
 ```
 Usage:
-    seqtool (pass|.) [options] [<input>...]
+    seqtool (pass|.) [options][-a <attr>...][-l <list>...] [<input>...]
     seqtool (pass|.) (-h | --help)
     seqtool (pass|.) --help-vars
 ```
@@ -66,7 +66,7 @@ or `--txt`/`--to-txt`.
 seqtool . --outfields id,seq -o output.txt input.fa
 
 # equivalent shortcut:
-seqtool . --txt id,seq > output.txt
+seqtool . --to-txt id,seq > output.txt
 ```
 
 [Variables](variables) can also be included:

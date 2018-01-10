@@ -3,7 +3,7 @@ their order is just reversed.
 
 ```
 Usage:
-    seqtool revcomp [options] [<input>...]
+    seqtool revcomp [options][-a <attr>...] [-l <list>...] [<input>...]
     seqtool revcomp (-h | --help)
     seqtool revcomp --help-vars
 

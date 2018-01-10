@@ -30,12 +30,12 @@ Output options:
     --to-csv <fields>   CSV output. Short for '--outformat csv --outfields <f>'
     --to-txt <fields>   TXT output. Short for '--outformat txt --outfields <f>'
 
-Property options:
-    -p, --prop <p>      Add a property in the form name=value to FASTA/FASTQ
-                        headers (multiple '-p key=value' args possible)
-    --pdelim <delim>    Property delimiter inserted before. If not a space,
-                        props are appended to the ID (default: ' ')
-    --pval-delim <d>    Delimiter between property names and values [default: =]
+Attribute options:
+    -a, --attr <a>      Add an attribute in the form name=value to FASTA/FASTQ
+                        headers (multiple '-a key=value' args possible)
+    --adelim <delim>    Attribute delimiter inserted before. If not a space,
+                        attributes are appended to the ID (default: ' ')
+    --aval-delim <d>    Delimiter between attribute names and values [default: =]
 
 Associated lists:
     -l, --list <path>   Path to list with metadata (multiple -l args possible)

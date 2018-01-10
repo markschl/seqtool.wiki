@@ -2,7 +2,7 @@ Returns the first sequences of the input.
 
 ```
 Usage:
-    seqtool head [options] [<input>...]
+    seqtool head [options][-a <attr>...][-l <list>...] [<input>...]
     seqtool head (-h | --help)
     seqtool head --help-vars
 

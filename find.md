@@ -3,7 +3,7 @@ optional multithreading.
 
 ```
 Usage:
-  seqtool find [options] [-p <prop>...] <pattern> [<input>...]
+  seqtool find [options] [-a <attr>...] <pattern> [<input>...]
   seqtool find (-h | --help)
   seqtool find --help-vars
 
@@ -54,7 +54,7 @@ using [the variables](#variables). Occurrences can be replaced.
 
 ### Exact searching
 
-This is the most simple and also the fastest way of searching.
+This is the simplest and also the fastest way of searching.
 In the following example, a pattern
 is searched and only hits matching sequences are returned (`-f`).
 Unmatched sequences are written to a different file.
@@ -130,7 +130,7 @@ the [Rust-Bio](http://rust-bio.github.io/)
 library. This gives the end positions of each hit. To obtain the starting
 positions, a simple semi-global alignment is done.
 
-The runtimes for searching two 5' primers in a [1.1 GB file](performance)
+The runtimes for searching two 5' primers in a [1.1 GB file](../#performance)
 vary depending on the options used.
 
 |                                                         | seqtool     | (4 threads) | cutadapt   |
@@ -229,7 +229,7 @@ and converts them to lowercase:
 
 ```bash
 seqtool find -r -p rng={f:drange:all} [AG]GA seqs.fa \
-  | seqtool mask {p:rng}
+  | seqtool mask {a:rng}
 ```
 
 Exmaple output:
@@ -242,21 +242,21 @@ AGTTAagaCTTAAggaT
 
 ### Provided variables
 ```
-Pattern finding variables. Usage: find:<variable>[.pattern_rank][:match_num][:group]
-------------------------------------------------------------------------------------
-match        The matched sequence/pattern
-start        Start of the match.
-end          End of the match.
-dist         Distance of the matched sequence compared to the pattern. Normally,
+Pattern finding variables. Usage: f:<variable>[.pattern_rank][:match_num][:group]
+---------------------------------------------------------------------------------
+f:match      The matched sequence/pattern
+f:start      Start of the match.
+f:end        End of the match.
+f:dist       Distance of the matched sequence compared to the pattern. Normally,
              this is the edit distance, unless --gapw is used
-neg_start    Start of the match relative to sequence end (negative number)
-neg_end      End of the match relative to sequence end (negative number)
-range        Range of the match in the form start-end
-drange       Range of the match with two dots as delimiter (start..end). Useful
+f:neg_start  Start of the match relative to sequence end (negative number)
+f:neg_end    End of the match relative to sequence end (negative number)
+f:range      Range of the match in the form start-end
+f:drange     Range of the match with two dots as delimiter (start..end). Useful
              with 'trim'and 'mask'
-neg_drange   Range of the match (dot delimiter) relative to the sequence end
+f:neg_drange Range of the match (dot delimiter) relative to the sequence end
              (-<start>..-<end>)
-name         Name of the best matching pattern if there are multiple (read from
+f:name       Name of the best matching pattern if there are multiple (read from
              pattern file)
 
 Example:

@@ -2,7 +2,7 @@ Converts all characters in the sequence to lowercase.
 
 ```
 Usage:
-    seqtool lower [options] [<input>...]
+    seqtool lower [options][-a <attr>...] [-l <list>...] [<input>...]
     seqtool lower (-h | --help)
     seqtool lower --help-vars
 ```
