@@ -11,7 +11,7 @@ seqtool set -i seq_{num} seqs.fa > renamed.fa
 ```
 
 The variables can be categorized into different categories. Aside from
-'basic' variables, each category has its own prefix divided from the 
+'basic' variables, each category has its own prefix divided from the
 variable name with a colon (`<prefix>:<varible>`). Categories:
 
 * 'Basic' variables (id, desc, num, filename, ...): no prefix
@@ -32,14 +32,14 @@ This is also required when using them in [attributes](#attributes).
 ### Writing to output
 
 Variables provided by commands (and all others) can be written to the output
-in two ways: [attributes](attributes) and [CSV/TXT output](converting).
+in two ways: [attributes](attributes) and [CSV/TXT output](pass).
 This example uses regex matching:
 
 ```bash
-seqtool find -ir '([^\.]+).*' seqs.fa -p id={f:match::1}
+seqtool find -ir "([^\.]+).*" seqs.fa -p id={f:match::1}
 # returns `>seqname.1234 id=seqname`
 
-seqtool find -ir '([^\.]+).*' seqs.fa --to-txt id,f:match::1,seq
+seqtool find -ir "([^\.]+).*" seqs.fa --to-txt id,f:match::1,seq
 # returns `seqname.1234 seqname SEQ`
 # Note: curly brackets are not necessary here.
 ```
@@ -51,15 +51,15 @@ This example calculates the length of a match found by the _find_ command.
 
 ```bash
 seqtool find -d3 GCATATCAATAAGCGGAGGA seqs.fa \
-  -p match_len='{{f:end - f:start + 1}}'
+  -p match_len="{{f:end - f:start + 1}}"
 ```
 
-If compiled with [ExprTk](http://www.partow.net/programming/exprtk/) support 
+If compiled with [ExprTk](http://www.partow.net/programming/exprtk/) support
 (which is the default for the provided binaries), filtering expressions
 are also possible using the [filter](filter) command:
 
 ```bash
-seqtool filter 's:seqlen >= 100' input.fa > filtered.fa
+seqtool filter "s:seqlen >= 100" input.fa > filtered.fa
 ```
 
 ### String variables
@@ -80,10 +80,10 @@ id           Record ID (in FASTA/FASTQ: string before space)
 desc         Record description (everything after space)
 seq          Record sequence
 num          Sequence number starting with 1
-path         Path to current input file (or '-' if reading from STDIN)
-filename     Name to current input file with extension (or '-')
-filestem     Name to current input file without extension.
-extension    File extension
+path         Path to the current input file (or '-' if reading from STDIN)
+filename     Name of the current input file with extension (or '-')
+filestem     Name of the current input file without extension (or '-')
+extension    Extension of the current input file.
 
 Examples:
 Adding the sequence number to the ID :

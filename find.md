@@ -13,10 +13,10 @@ Search Options:
     -d, --dist <dist>   Approximative string matching with maximum edit distance
                         of <dist> [default: 0]
     --in-order          Report hits in the order of their occurrence instead
-                        of sorting by distance (might be slower because -g yes)
-    -g, --group <yes>   Group hits by starting position (keep only the best one.
+                        of sorting by distance (might be slower because of -g)
+    -g, --group <yn>    Group hits by starting position (keep only the best one.
                         (slower) {yes/no}. default: 'no', unless --in-order is used.
-    -a, --ambig <yes>   Override choice of whether DNA ambiguity codes (IUPAC)
+    --ambig <yn>        Override choice of whether DNA ambiguity codes (IUPAC)
                         are recognized or not {yes/no}.
     --seqtype <type>    Sequence type {dna/protein/other}
     -t, --threads <N>   Number of threads to use [default: 1]
@@ -73,8 +73,8 @@ Genbank format by using a regex group named 'acc' and replaces the ID with
 this group:
 
 ```bash
-seqtool find -ir 'gi\|\d+\|[a-z]+\|(?P<acc>.+?)\|.*' seqs.fa \
-   --rep '{f:match::acc}' > seqs_accession.fa
+seqtool find -ir "gi\|\d+\|[a-z]+\|(?P<acc>.+?)\|.*" seqs.fa \
+   --rep "{f:match::acc}" > seqs_accession.fa
 ```
 
 Headers like this one: `>gi|1031916024|gb|KU317675.1|` are transformed
@@ -82,7 +82,6 @@ to `>KU317675.`
 
 **Note:** Only ASCII is currently supported, unicode is not recognized
 in regular expressions.
-
 
 ### Approximative searching
 
@@ -98,7 +97,7 @@ Example:
 
 ```bash
 seqtool find -d 4 ATTAGCG seqs.fa \
-     -p hit='{f:range}_(dist:{f:dist})' -p matched ='{m:match}'
+     -a hit="{f:range}_(dist:{f:dist})" -p matched ="{m:match}"
 ```
 
 Possible output:
@@ -135,11 +134,11 @@ vary depending on the options used.
 
 |                                                         | seqtool     | (4 threads) | cutadapt   |
 |---------------------------------------------------------|-------------|-------------|------------|
-| Find the position of the best hit in the whole sequence | 2min 20s  | 37.0s       |            |
-| Search only in range where primer should occur (--rng) | 52.1s      | 13.5s      | 1min 18s* |
-| Search whole sequence + filter by occurrence only (-f) | 53.0s      | 14.3s      |            |
-| No matching of ambiguous bases (-a no) -> Myers algorithm | 1min 5s   | 16.7s      |            |
-| Find the first hit. Merging overlapping hits makes this slower.  | 5min 14s  | 1min 23s    |            |
+| Search whole sequence + filter by occurrence (-f)       | 53.0s       | 14.3s       |            |
+| Find the position of the best hit in the whole sequence | 2min 20s  | 37.0s         |            |
+| No matching of ambiguous bases (-a no) -> Myers algorithm | 1min 5s   | 16.7s       |            |
+| Find the first hit. Merging overlapping hits makes this slower.  | 5min 14s  | 1min 23s    |     |
+| Search only in range where the primer should occur (--rng) | 52.1s      | 13.5s      | 1min 18s* |
 
 * Actually, cutadapt uses semi-global alignment with penalties for leading gaps,
 which is different from manually restricting the search range.
