@@ -1,5 +1,5 @@
-Searches for one or more patterns in sequences or ids / descriptions,
-optional multithreading.
+Fast searching for one or more patterns in sequences or ids/descriptions,
+with optional multithreading.
 
 ```
 Usage:
@@ -13,15 +13,13 @@ Search Options:
     -d, --dist <dist>   Approximative string matching with maximum edit distance
                         of <dist> [default: 0]
     --in-order          Report hits in the order of their occurrence instead
-                        of sorting by distance (might be slower because of -g)
-    -g, --group <yn>    Group hits by starting position (keep only the best one.
-                        (slower) {yes/no}. default: 'no', unless --in-order is used.
+                        of sorting by distance (with -d > 0)
+    --seqtype <type>    Sequence type {dna/rna/protein/other}
+    -t, --threads <N>   Number of threads to use [default: 1]
     --ambig <yn>        Override choice of whether DNA ambiguity codes (IUPAC)
                         are recognized or not {yes/no}.
-    --seqtype <type>    Sequence type {dna/protein/other}
-    -t, --threads <N>   Number of threads to use [default: 1]
     --algo <algorithm>  Override decision of algorithm for testing
-                        (regex/exact/ukkonen/myers/auto) [default: auto]
+                        (regex/exact/myers/auto) [default: auto]
 
 Search range:
     --rng <range>       Search within the given range ('start..end', 'start..'
@@ -86,9 +84,10 @@ in regular expressions.
 ### Approximative searching
 
 Approximative matching is particularly useful for finding primers and
-adapters or other short patterns.
-The approach of seqtool aims to be somehow more general than
-the one by the specialized tool [cutadapt](https://github.com/marcelm/cutadapt).
+adapters or other short patterns. The tool is not specialized for removing
+adapters like other software, but still aims at being very fast and
+useful for many purposes. **Note:** The length of search patterns for
+approximative matching is limited to 64 characters, currently.
 
 It is possible to search for all matches up to a maximum
 [edit distance](https://en.wikipedia.org/wiki/Edit_distance)
@@ -97,7 +96,7 @@ Example:
 
 ```bash
 seqtool find -d 4 ATTAGCG seqs.fa \
-     -a hit="{f:range}_(dist:{f:dist})" -p matched ="{m:match}"
+     -a hit="{f:range}_(dist:{f:dist})" -a range="{m:range}"
 ```
 
 Possible output:
@@ -108,54 +107,66 @@ GGATCAGCGATCC
 (...)
 ```
 
-The second best hit can be returned by using `{f:range:2}` or `{f:match:2}`, etc...
-Note that due to the way these algorithms work, many overlapping hits with different
-distances to the sequence can be returned. Thus, the second best hit may overlap
-with the best hit. Use `-g yes` to only report one hit per position. This is
-off (`-g no`) by default since it can have a major performance impact. Only
-if `--inorder` is used, it is on by default.
+The second best hit can be returned by using `{f:range:2}` or `{f:match:2}`, etc.
+Use `--in-order` to report hits in order from left to right instead.
 
-In the case of simple filtering by occurrence (`-e`/`-f`), this
-is not required. However, if any variable with positional information is
-used, this will impact performance.
+Substantial speedups can be achieved by [restricting the search range](#restrict_search_range)
+and by multithreading (`-t`).
 
-Additional speedups can be achieved by [restricting the search range](#restrict_search_range) and multithreading (`-t`).
 
-#### Algorithms and performance
+#### Search performance
 
-The procedure involves searching for all hits up to the given edit distance
-([Ukkonen, 1985](https://doi.org/10.1016/0196-6774(85)90023-9) or an accelerated version by [Myers](https://doi.org/10.1145/316542.316550)), implemented in
-the [Rust-Bio](http://rust-bio.github.io/)
-library. This gives the end positions of each hit. To obtain the starting
-positions, a simple semi-global alignment is done.
+Approximative matching uses the fast bit-parallel algorithm by
+[Myers](https://doi.org/10.1145/316542.316550).
+The runtimes for searching two forward primers (22 bp) with up to 4 mismatches (`-d 4`)
+in a [1.2 GB file](https://github.com/markschl/seqtool#performance)
+vary depending on the options used. In the following table, different settings
+as well as other tools are compared, using 1 or 4 threads or processes ('cores').
 
-The runtimes for searching two 5' primers in a [1.1 GB file](../#performance)
-vary depending on the options used.
+|                                                         | 1 core      | 4 cores     |
+|---------------------------------------------------------|-------------|-------------|
+| Find the position of best hit                           | 31.3s       | 7.73s       |
+| Report first hit from left<sup>1</sup>                  | 31.1s       | 7.72s       |
+| Best hit in range where the primer should occur<sup>2</sup>| 8.02s    | 2.34s       |
+| Filter by occurrence (`-f`), no position determined     | 14.0s       | 3.24s       |
+| Exact search (no mismatches/ambiguities)<sup>3</sup>    | 11.1s       | 2.57s       |
+| [cutadapt](https://github.com/marcelm/cutadapt)         | 1min 16s    | 24.2s       |
+| [AdapterRemoval](https://github.com/MikkelSchubert/adapterremoval)<sup>4</sup> | 35.0s| 8.75s |
 
-|                                                         | seqtool     | (4 threads) | cutadapt   |
-|---------------------------------------------------------|-------------|-------------|------------|
-| Search whole sequence + filter by occurrence (-f)       | 53.0s       | 14.3s       |            |
-| Find the position of the best hit in the whole sequence | 2min 20s  | 37.0s         |            |
-| No matching of ambiguous bases (-a no) -> Myers algorithm | 1min 5s   | 16.7s       |            |
-| Find the first hit. Merging overlapping hits makes this slower.  | 5min 14s  | 1min 23s    |     |
-| Search only in range where the primer should occur (--rng) | 52.1s      | 13.5s      | 1min 18s* |
+<sup>1</sup> `--in-order` option. Normally, hits are sorted by decreasing
+distance.
 
-* Actually, cutadapt uses semi-global alignment with penalties for leading gaps,
-which is different from manually restricting the search range.
+<sup>2</sup> `--rng ..25`
 
-**Note:** Ukkonen matching currently has a [bug](https://github.com/rust-bio/rust-bio/issues/117): matches starting at position 0 reports a wrong distance (dist + 1).
-Until fixed, make sure to set `-d` high enough, and this should not be a problem.
+<sup>3</sup> Using the Two Way algorithm for comparison, not Myers
+
+<sup>4</sup> Single-end mode
 
 
 ### Ambiguities
 
-DNA ambiguity codes according to the IUPAC nomenclature are accepted in patterns
-and DNA sequences. This can have a performance impact because the Ukkonen
-algorithm is always used in this case. Matching is asymmetric:
-`R` in a search pattern is matched by [`A`, `G`, `R`] in sequences,
-but `R` in a sequence will only match ambiguities sharing the same set of bases
-(`R`, `V`, `D`, `N`) in the pattern. This should prevent false positive matches
-in sequences with many `N`s.
+DNA (RNA) ambiguity codes according to the IUPAC nomenclature are accepted and
+automatically recognised in search patterns. For Proteins, `X` is recognised as
+wildcard for all amino acids. The molecule type is automatically determined
+from the pattern. Use `-v` to show which search settings are being used. Example:
+
+```bash
+seqtool find -v file:primers.fasta -a primer={f:name} -a rng={f:range} input.fasta > output.fasta
+```
+
+```
+primer1: DNA, search algorithm: Exact
+primer2: DNA with ambiguities, search algorithm: Myers
+Sorting by distance: true, searching start position: true
+```
+
+In case of wrongly recognised patterns, specify `--seqtype`. The tool is
+very cautious and will warn about any inconsistencies between multiple patterns.
+
+**Note:** Matching is asymmetric: `R` in a search pattern matches [`A`, `G`, `R`]
+in sequences, but `R` in a sequence will only match ambiguities sharing the same
+set of bases (`R`, `V`, `D`, `N`) in the pattern. This should prevent false
+positive matches in sequences with many ambiguous characters.
 
 
 ### Multiple patterns
@@ -171,7 +182,7 @@ seqtool find -d6 file:f_primers.fa seqs.fa \
     -p second_best={f:name.2}_({f:dist.2}) > primer_search.fa
 ```
 
-Exmaple output:
+Example output:
 
 ```
 >seq1 f_primer=primer2 f_dist=1 second_best=primer1_(5)
@@ -181,8 +192,8 @@ SEQUENCE
 
 ### Restrict search range
 
-It is possible to search only part of the target
-string. By using `--rng`. This can substantially speed up the search.
+It is possible to search only part of the target string by using `--rng`.
+This can substantially speed up the search.
 
 
 ```bash
@@ -196,9 +207,9 @@ used to report only those hits.
 
 ### Replace matches
 
-Hits can be replaced by other text. Variables are allowed
-as well (in contrast to the *replace* command). It is possible
-Backreferences to regex groups (e.g. `$1`) are not supported like the _replace_
+Hits can be replaced by other text (`--repl`). Variables are allowed
+as well (in contrast to the *replace* command). Backreferences to regex groups
+(e.g. `$1`) are not supported like the _replace_
 command does. Instead, they can be accessed using variables
 (`<variable>::<group>`)
 
@@ -206,7 +217,7 @@ command does. Instead, they can be accessed using variables
 
 Variables for the matched sequence (`f:match`), coordinates
 (`f:start`, `f:end`, `f:range`, etc.) are available.
-Selecting another match than the first one is possible by adding
+Selecting another match than the best/first one is possible by adding
 the match number after a colon (`:`): `f:range:2` will return
 the second match.
 Match groups of regular expressions can be

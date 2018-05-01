@@ -84,6 +84,7 @@ path         Path to the current input file (or '-' if reading from STDIN)
 filename     Name of the current input file with extension (or '-')
 filestem     Name of the current input file without extension (or '-')
 extension    Extension of the current input file.
+dirname      Name of the base directory of the current file (or '')
 
 Examples:
 Adding the sequence number to the ID :
@@ -122,8 +123,9 @@ Entries of associated lists.. Usage: l:<field>
 ----------------------------------------------
 Fields from associated lists. (-l argument). Specify either a column number e.g.
 {l:4}, or a column name ({l:<fieldname>}) if there is a header. With
-multiple -l arguments, the lists can be selected in the same order using
-l:<field>, l2:<field>, l3:<field>, and so on.
+            multiple -l arguments, the lists can be selected in the same order
+using
+            l:<field>, l2:<field>, l3:<field>, and so on.
 
 Example:
 Extracting sequences with coordinates stored in a BED file:

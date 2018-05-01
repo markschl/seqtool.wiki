@@ -1,4 +1,4 @@
-This command counts the number of sequences and prints the number to STDOUT. Advanced 
+This command counts the number of sequences and prints the number to STDOUT. Advanced
 grouping of sequences is possible by supplying or more key strings containing
 variables (-k).
 

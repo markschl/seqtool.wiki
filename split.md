@@ -1,5 +1,6 @@
 This command distributes sequences into multiple files based on different
-criteria.
+criteria. In contrast to other commands, the output (-o) argument can
+contain variables in order to determine the file path for each sequence.
 
 ```
 Usage:
@@ -10,9 +11,8 @@ Usage:
 Options:
     -n, --num-seqs <N>  Split into chunks of <N> sequences and writes them to
                         'f_{split:chunk}.{default_ext}'. This is actually a
-                        variable string which can be changed using -k/--key.
-    -k, --key <key>     Any key/path which can contain variables.
-    -p, --parents       Automatically create all parent directories found in -k
+                        variable string which can be changed using -o/--output.
+    -p, --parents       Automatically create all parent directories found in -o
 ```
 
 [See this page](opts) for the options common to all commands.
@@ -23,14 +23,14 @@ Immagine this FASTA file (`input.fa`):
 ```
 >seq1;group=1
 SEQUENCE
->seq1;group=2
+>seq2;group=2
 SEQUENCE
->seq2;group=1
+>seq3;group=1
 SEQUENCE
 ```
 
 ```bash
-seqtool split -k "group_{a:group}.fa" --adelim ";" input.fa
+seqtool split -o "group_{a:group}.fa" --adelim ";" input.fa
 ```
 
 This will create the files `group_1.fa` and `group_2.fa`. In more
