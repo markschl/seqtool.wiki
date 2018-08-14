@@ -66,7 +66,7 @@ Example view of DNA sequences:
 st view seqs.fasta
 ```
 
-![DNA sequence](/img/base_view.png)
+![DNA sequence](img/base_view.png)
 
 
 ```bash
@@ -76,7 +76,7 @@ st view H1.fasta
 View of [Histone H1 sequences](https://www.ncbi.nlm.nih.gov/research/HistoneDB2.0/index.fcgi/type/H1/#msa_div_browse),
 colored according to the [RasMol scheme](http://www.openrasmol.org/doc/#aminocolours).
 
-![Histone H1](/img/h1.png)
+![Histone H1](img/h1.png)
 
 If quality scores are present (from FASTQ or QUAL files), the background is colored
 accordingly (configure with `--qscale` and `--qmax`):
@@ -85,4 +85,4 @@ accordingly (configure with `--qscale` and `--qmax`):
 st view seqs.fastq
 ```
 
-![Sequence quality](/img/qual_view.png)
+![Sequence quality](img/qual_view.png)
