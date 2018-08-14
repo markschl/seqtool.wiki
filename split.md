@@ -4,9 +4,9 @@ contain variables in order to determine the file path for each sequence.
 
 ```
 Usage:
-    seqtool split [options][-a <attr>...][-l <list>...] [<input>...]
-    seqtool split (-h | --help)
-    seqtool split --help-vars
+    st split [options][-a <attr>...][-l <list>...] [<input>...]
+    st split (-h | --help)
+    st split --help-vars
 
 Options:
     -n, --num-seqs <N>  Split into chunks of <N> sequences and writes them to
@@ -30,7 +30,7 @@ SEQUENCE
 ```
 
 ```bash
-seqtool split -o "group_{a:group}.fa" --adelim ";" input.fa
+st split -o "group_{a:group}.fa" --adelim ";" input.fa
 ```
 
 This will create the files `group_1.fa` and `group_2.fa`. In more

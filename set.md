@@ -2,9 +2,9 @@ Replaces the contents of sequence IDs, descriptions or sequences.
 
 ```
 Usage:
-    seqtool set [options][-a <attr>...][-l <list>...] [<input>...]
-    seqtool set (-h | --help)
-    seqtool set --help-vars
+    st set [options][-a <attr>...][-l <list>...] [<input>...]
+    st set (-h | --help)
+    st set --help-vars
 
 Options:
     -i, --id <expr>     New ID (variables allowed)

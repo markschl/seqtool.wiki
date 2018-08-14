@@ -2,9 +2,9 @@ Return a random subset of sequences.
 
 ```
 Usage:
-    seqtool sample [options][-a <attr>...][-l <list>...] [<input>...]
-    seqtool sample (-h | --help)
-    seqtool sample --help-vars
+    st sample [options][-a <attr>...][-l <list>...] [<input>...]
+    st sample (-h | --help)
+    st sample --help-vars
 
 Options:
     -f, --frac <frac>   Randomly select with probability f returning the given

@@ -3,9 +3,9 @@ or ids/descriptions.
 
 ```
 Usage:
-    seqtool replace [options][-a <attr>...][-l <list>...] <pattern> <replacement> [<input>...]
-    seqtool replace (-h | --help)
-    seqtool replace --help-vars
+    st replace [options][-a <attr>...][-l <list>...] <pattern> <replacement> [<input>...]
+    st replace (-h | --help)
+    st replace --help-vars
 
 Options:
     <replacement>       Replacement string, cannot contain variables.
@@ -21,7 +21,7 @@ Options:
 Example: Conversion of RNA to DNA by replacing all occurrences of `U` with `T`:
 
 ```bash
-seqtool replace U T rna.fa > dna.fa
+st replace U T rna.fa > dna.fa
 ```
 
 Regular expression (regex) groups can be accessed with

@@ -2,9 +2,9 @@ Filters sequences by a mathematical expression which may contain any variable.
 
 ```
 Usage:
-    seqtool filter [options][-a <attr>...][-l <list>...] <expression> [<input>...]
-    seqtool filter (-h | --help)
-    seqtool filter --help-vars
+    st filter [options][-a <attr>...][-l <list>...] <expression> [<input>...]
+    st filter (-h | --help)
+    st filter --help-vars
 
 Options:
     --dropped <file>    Output file for sequences that were removed by filtering.
@@ -14,27 +14,33 @@ Options:
 
 [See this page](opts) for the options common to all commands.
 
+## Contents
+
+* [Examples](#Examples)
+* [Quality filtering](#Quality-filtering)
+* [Undefined (missing) values](#Undefined-(missing)-values)
+
 ## Description
 
-### Examples:
+### Examples
 
 Removing sequences shorter than 100 bp:
 
 ```bash
-seqtool filter "s:seqlen >= 100" input.fa > filtered.fa
+st filter "s:seqlen >= 100" input.fa > filtered.fa
 ```
 
 Removing DNA sequences with more than 10% of ambiguous bases:
 
 ```bash
-seqtool filter "s:count:ATGC / s:seqlen >= 0.1" input.fa > filtered.fa
+st filter "s:count:ATGC / s:seqlen >= 0.1" input.fa > filtered.fa
 ```
 
 Quick and easy way to select certain sequences (for more advanced
 filtering using lists, see below):
 
 ```bash
-seqtool filter ".id == 'id1' or .id like 'AB*'" input.fa > filtered.fa
+st filter ".id == 'id1' or .id like 'AB*'" input.fa > filtered.fa
 ```
 
 Note the `.` before the variable name. This indicates that this is a
@@ -45,7 +51,7 @@ Keeping only sequences with less than five primer mismatches (stored in the
 and which are also long enough:
 
 ```bash
-seqtool filter "a:f_dist < 5 and s:seqlen > 100" primer_search.fa > filtered.fa
+st filter "a:f_dist < 5 and s:seqlen > 100" primer_search.fa > filtered.fa
 ```
 
 Fairly advanced expressions, even small scripts are possible.
@@ -58,7 +64,27 @@ An overview of the syntax can be found
 [ExprTk](http://www.partow.net/programming/exprtk/) C++ library.
 However, the provided binaries include this feature by default.
 
-### Undefined values
+### Quality filtering
+
+The `exp_err` statistics variable represents the total expected number of errors
+in a sequence, as provided by the quality scores. [See here](pass.html#quality-scores)
+for more information on reading them.
+
+This example removes sequences with less than one expected error. The
+output is the same as from `fastq_filter` [USEARCH](https://www.drive5.com/usearch/manual/cmd_fastq_filter.html).
+
+```bash
+st filter 's:exp_err >= 1' input.fq > filtered.fq
+```
+
+Normalization according to sequence length is easily possible with
+a math formula (corresponding to `-fastq_maxee_rate` of USEARCH).
+
+```bash
+st filter 's:exp_err / s:seqlen >= 0.002' input.fq > filtered.fq
+```
+
+### Undefined (missing) values
 
 Undefined variables can occur if a record could not
 be found in an [associated list](lists), an [attribute](attributes) was not present
@@ -72,7 +98,7 @@ Example for retrieving sequences stored in a list of IDs
 
 
 ```bash
-seqtool filter -uml id_list.txt "def(l:1)" seqs.fa > in_list.fa
+st filter -uml id_list.txt "def(l:1)" seqs.fa > in_list.fa
 ```
 
 Note that **empty strings** are also treated as undefined. Consider this
@@ -91,7 +117,7 @@ The following command does an additional check if the attribute `value`
 is defined or not:
 
 ```bash
-seqtool filter "def(a:value) and a:value > 5" seqs.fa
+st filter "def(a:value) and a:value > 5" seqs.fa
 ```
 
 Output:

@@ -7,7 +7,7 @@ curly braces: `{variable}`. The following example recodes
 sequence IDs to `seq_1/2/3...`:
 
 ```bash
-seqtool set -i seq_{num} seqs.fa > renamed.fa
+st set -i seq_{num} seqs.fa > renamed.fa
 ```
 
 The variables can be categorized into different categories. Aside from
@@ -36,10 +36,10 @@ in two ways: [attributes](attributes) and [CSV/TXT output](pass).
 This example uses regex matching:
 
 ```bash
-seqtool find -ir "([^\.]+).*" seqs.fa -p id={f:match::1}
+st find -ir "([^\.]+).*" seqs.fa -p id={f:match::1}
 # returns `>seqname.1234 id=seqname`
 
-seqtool find -ir "([^\.]+).*" seqs.fa --to-txt id,f:match::1,seq
+st find -ir "([^\.]+).*" seqs.fa --to-txt id,f:match::1,seq
 # returns `seqname.1234 seqname SEQ`
 # Note: curly brackets are not necessary here.
 ```
@@ -50,7 +50,7 @@ Mathematical expressions are written with double curly brackets.
 This example calculates the length of a match found by the _find_ command.
 
 ```bash
-seqtool find -d3 GCATATCAATAAGCGGAGGA seqs.fa \
+st find -d3 GCATATCAATAAGCGGAGGA seqs.fa \
   -p match_len="{{f:end - f:start + 1}}"
 ```
 
@@ -59,7 +59,7 @@ If compiled with [ExprTk](http://www.partow.net/programming/exprtk/) support
 are also possible using the [filter](filter) command:
 
 ```bash
-seqtool filter "s:seqlen >= 100" input.fa > filtered.fa
+st filter "s:seqlen >= 100" input.fa > filtered.fa
 ```
 
 ### String variables
@@ -68,7 +68,7 @@ ExprTk expressions can also handle strings. String variables have to be
 explicitly marked as such using a preceding dot (`.variable`).
 
 ```bash
-seqtool filter ".id == 'id1' or .id == 'id2'" input.fa > filtered.fa
+st filter ".id == 'id1' or .id == 'id2'" input.fa > filtered.fa
 ```
 
 ## Variables available to all commands
@@ -88,9 +88,9 @@ dirname      Name of the base directory of the current file (or '')
 
 Examples:
 Adding the sequence number to the ID :
-> seqtool set -i {id}_{num}
+> st set -i {id}_{num}
 Counting the number of records per file in the input:
-> seqtool count -k filename *.fasta
+> st count -k filename *.fasta
 
 
 Sequence statistics. Usage: s:<variable>[:opts]
@@ -102,10 +102,12 @@ s:gc         GC content as percentage of total bases. Lowercase (=masked) letter
 s:count      Count occurrence one or more characters. Usage:
              `s:count:<characters>`. Note that some characters (like '-') cannot
              be specified in math expressions.
+s:exp_err    Expected errors for the whole sequence calculated based on quality
+             scores as the sum of all error probabilities.
 
 Example:
 Get absolute GC content (not relative to sequence length):
-> seqtool stat count:GC input.fa
+> st stat count:GC input.fa
 
 
 Attributes. Usage: a:<name>
@@ -114,9 +116,9 @@ Attributes stored in FASTA/FASTQ headers in the form key=value
 
 Examples:
 Summarizing over an attribute in the FASTA header '>id size=3':
-> seqtool count -k a:size seqs.fa
+> st count -k a:size seqs.fa
 Adding the sequence length to the header as attribute:
-> seqtool . -a seqlen={s:seqlen} seqs.fa
+> st . -a seqlen={s:seqlen} seqs.fa
 
 
 Entries of associated lists.. Usage: l:<field>
@@ -129,7 +131,7 @@ using
 
 Example:
 Extracting sequences with coordinates stored in a BED file:
-> seqtool trim -l coordinates.bed -0 {l:2}..{l:3} input.fa > output.fa
+> st trim -l coordinates.bed -0 {l:2}..{l:3} input.fa > output.fa
 
 
 Math expressions. Usage: {{<expression>}}
@@ -143,13 +145,13 @@ information. Math expressions are also used by the 'filter' command.
 
 Examples:
 Setting a GC content attribute as fraction instead of percentage:
-> seqtool . -p gc={{s:gc / 100}} seqs.fa
+> st . -p gc={{s:gc / 100}} seqs.fa
 Removing DNA sequences with more than 10% of ambiguous bases:
-> seqtool filter 's:count:ATGC / s:seqlen >= 0.1' input.fa
+> st filter 's:count:ATGC / s:seqlen >= 0.1' input.fa
 Selecting IDs with a certain pattern::
-> seqtool filter ".id like 'AB*'" input.fa
+> st filter ".id like 'AB*'" input.fa
 Selecting IDs from a list::
-> seqtool filter -uml id_list.txt 'def(l:1)' seqs.fa
+> st filter -uml id_list.txt 'def(l:1)' seqs.fa
 
 
 ```
