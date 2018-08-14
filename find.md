@@ -46,14 +46,14 @@ Actions:
 
 ## Contents
 
-* [Exact searching](#Exact-searching)
-* [Regular expressions](#Regular-expressions)
-* [Approximative searching](#Approximative-searching)
-* [Ambiguities](#Ambiguities)
-* [Multiple patterns](#Multiple-patterns)
-* [Restrict search range](#Restrict-search-range)
-* [Replace matches](#Replace-matches)
-* [Variables](#Variables)
+* [Exact searching](#exact-searching)
+* [Regular expressions](#regular-expressions)
+* [Approximative searching](#approximative-searching)
+* [Ambiguities](#ambiguities)
+* [Multiple patterns](#multiple-patterns)
+* [Restrict search range](#restrict-search-range)
+* [Replace matches](#replace-matches)
+* [Variables](#variables)
 
 ## Description
 The find command allows searching for patterns in sequences or sequence headers.
