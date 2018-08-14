@@ -18,7 +18,7 @@ Options:
 
 * [Examples](#examples)
 * [Quality filtering](#quality-filtering)
-* [Undefined (missing) values](#undefined-(missing)-values)
+* [Undefined (missing) values](#undefined-missing-values)
 
 ## Description
 
