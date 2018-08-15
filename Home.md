@@ -21,7 +21,11 @@ instructions.
   and enable a flexible configuration of commands
 * [Filtering](https://github.com/markschl/seqtool/wiki/filter) of sequences using mathematical expressions containing
   variables
+* Passing metadata of FASTA/FASTQ sequences between commands is made easy by
+  the ability to write and parse [sequence attributes](https://github.com/markschl/seqtool/wiki/attributes), which
+  are key=value annotations in the sequence headers.
 * Commands can be connected using the pipe (`|`) operator.
+
 
 
 [![UNIX build status](https://travis-ci.org/markschl/seqtool.svg?branch=master)](https://travis-ci.org/markschl/seqtool/)
@@ -29,48 +33,47 @@ instructions.
 
 ## Commands
 ### Basic conversion / editing
-* **[pass](https://github.com/markschl/seqtool/wiki/pass)**: This command is useful for converting from one format to another
-and/or setting attributes.
+* **[pass](https://github.com/markschl/seqtool/wiki/pass)**: 
 
 ### Information about sequences
-* **[view](https://github.com/markschl/seqtool/wiki/view)**: View biological sequences, coloured by base / amino acid, or by sequence quality.
+* **[view](https://github.com/markschl/seqtool/wiki/view)**: This command is useful for converting from one format to another
+and/or setting attributes.
+* **[count](https://github.com/markschl/seqtool/wiki/count)**: View biological sequences, coloured by base / amino acid, or by sequence quality.
 The output is automatically forwarded to the 'less' pager on UNIX.
-* **[count](https://github.com/markschl/seqtool/wiki/count)**: This command counts the number of sequences and prints the number to STDOUT. Advanced
+* **[stat](https://github.com/markschl/seqtool/wiki/stat)**: This command counts the number of sequences and prints the number to STDOUT. Advanced
 grouping of sequences is possible by supplying or more key strings containing
 variables (-k).
-* **[stat](https://github.com/markschl/seqtool/wiki/stat)**: Invalid arguments.
 
 ### Subsetting/shuffling sequences
-* **[head](https://github.com/markschl/seqtool/wiki/head)**: Returns the first sequences of the input.
-* **[tail](https://github.com/markschl/seqtool/wiki/tail)**: Returns the last sequences of the input.
-* **[slice](https://github.com/markschl/seqtool/wiki/slice)**: Get a slice of the sequences within a defined range.
-* **[sample](https://github.com/markschl/seqtool/wiki/sample)**: Return a random subset of sequences.
-* **[filter](https://github.com/markschl/seqtool/wiki/filter)**: Filters sequences by a mathematical expression which may contain any variable.
-* **[split](https://github.com/markschl/seqtool/wiki/split)**: This command distributes sequences into multiple files based on different
+* **[head](https://github.com/markschl/seqtool/wiki/head)**: Invalid arguments.
+* **[tail](https://github.com/markschl/seqtool/wiki/tail)**: Returns the first sequences of the input.
+* **[slice](https://github.com/markschl/seqtool/wiki/slice)**: Returns the last sequences of the input.
+* **[sample](https://github.com/markschl/seqtool/wiki/sample)**: Get a slice of the sequences within a defined range.
+* **[filter](https://github.com/markschl/seqtool/wiki/filter)**: Return a random subset of sequences.
+* **[split](https://github.com/markschl/seqtool/wiki/split)**: Filters sequences by a mathematical expression which may contain any variable.
+* **[interleave](https://github.com/markschl/seqtool/wiki/interleave)**: This command distributes sequences into multiple files based on different
 criteria. In contrast to other commands, the output (-o) argument can
 contain variables in order to determine the file path for each sequence.
-* **[interleave](https://github.com/markschl/seqtool/wiki/interleave)**: Interleaves records of all files in the input. The records will returned in
-the same order as the files.
 
 ### Searching and replacing
-* **[find](https://github.com/markschl/seqtool/wiki/find)**: Fast searching for one or more patterns in sequences or ids/descriptions,
+* **[find](https://github.com/markschl/seqtool/wiki/find)**: Interleaves records of all files in the input. The records will returned in
+the same order as the files.
+* **[replace](https://github.com/markschl/seqtool/wiki/replace)**: Fast searching for one or more patterns in sequences or ids/descriptions,
 with optional multithreading.
-* **[replace](https://github.com/markschl/seqtool/wiki/replace)**: This command does fast search and replace for patterns in sequences
-or ids/descriptions.
 
 ### Modifying commands
-* **[del](https://github.com/markschl/seqtool/wiki/del)**: Deletes description field or attributes.
-* **[set](https://github.com/markschl/seqtool/wiki/set)**: Replaces the contents of sequence IDs, descriptions or sequences.
-* **[trim](https://github.com/markschl/seqtool/wiki/trim)**: Trims sequences to a given range.
-* **[mask](https://github.com/markschl/seqtool/wiki/mask)**: Masks the sequence within a given range or comma delimited list of ranges
+* **[del](https://github.com/markschl/seqtool/wiki/del)**: This command does fast search and replace for patterns in sequences
+or ids/descriptions.
+* **[set](https://github.com/markschl/seqtool/wiki/set)**: Deletes description field or attributes.
+* **[trim](https://github.com/markschl/seqtool/wiki/trim)**: Replaces the contents of sequence IDs, descriptions or sequences.
+* **[mask](https://github.com/markschl/seqtool/wiki/mask)**: Trims sequences to a given range.
+* **[upper](https://github.com/markschl/seqtool/wiki/upper)**: Masks the sequence within a given range or comma delimited list of ranges
 by converting to lowercase (soft mask) or replacing with a character (hard
 masking). Reverting soft masking is also possible.
-* **[upper](https://github.com/markschl/seqtool/wiki/upper)**: Converts all characters in the sequence to uppercase.
-* **[lower](https://github.com/markschl/seqtool/wiki/lower)**: Converts all characters in the sequence to lowercase.
-* **[revcomp](https://github.com/markschl/seqtool/wiki/revcomp)**: Reverse complements DNA sequences. If quality scores are present,
+* **[lower](https://github.com/markschl/seqtool/wiki/lower)**: Converts all characters in the sequence to uppercase.
+* **[revcomp](https://github.com/markschl/seqtool/wiki/revcomp)**: Converts all characters in the sequence to lowercase.
+* **[concat](https://github.com/markschl/seqtool/wiki/concat)**: Reverse complements DNA sequences. If quality scores are present,
 their order is just reversed.
-* **[concat](https://github.com/markschl/seqtool/wiki/concat)**: Concatenates sequences/alignments from different files in the order
-in which they are provided. Fails if the IDs don't match.
 
 ## Installing
 

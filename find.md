@@ -54,6 +54,7 @@ Actions:
 * [Restrict search range](#restrict-search-range)
 * [Replace matches](#replace-matches)
 * [Variables](#variables)
+* [Provided variables](#provided-variables)
 
 ## Description
 The find command allows searching for patterns in sequences or sequence headers.

@@ -9,7 +9,7 @@ Usage:
 General command options:
     -n, --num-seqs <N>  Number of sequences to select
     -i, --id-len <N>    Length of IDs in characters. Longer IDs are truncated
-                        (default: 15 - 50 depending on ID length)
+                        (default: 10 - 100 depending on ID length)
     -d, --show-desc     Show descriptions along IDs if there is enough space.
     -f, --foreground    Color base / amino acid letters instead of background.
                         If base qualities are present, background coloration
