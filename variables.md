@@ -62,7 +62,7 @@ are also possible using the [filter](filter) command:
 st filter "s:seqlen >= 100" input.fa > filtered.fa
 ```
 
-## String variables
+### String variables
 
 ExprTk expressions can also handle strings. String variables have to be
 explicitly marked as such using a preceding dot (`.variable`).
