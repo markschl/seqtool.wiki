@@ -71,71 +71,99 @@ explicitly marked as such using a preceding dot (`.variable`).
 st filter ".id == 'id1' or .id == 'id2'" input.fa > filtered.fa
 ```
 
-## Variables available to all commands
+## List of variables
+### Standard variables without prefix. Usage: `<variable>`
 
-```
-Standard variables without prefix. Usage: <variable>
-----------------------------------------------------
-id           Record ID (in FASTA/FASTQ: string before space)
-desc         Record description (everything after space)
-seq          Record sequence
-num          Sequence number starting with 1
-path         Path to the current input file (or '-' if reading from STDIN)
-filename     Name of the current input file with extension (or '-')
-filestem     Name of the current input file without extension (or '-')
-extension    Extension of the current input file.
-dirname      Name of the base directory of the current file (or '')
 
-Examples:
+| variable | description |
+| - | - |
+| id |           Record ID (in FASTA/FASTQ: everything before first space) |
+| desc |         Record description (everything after first space) |
+| seq |          Record sequence |
+| num |          Sequence number starting with 1 |
+| path |         Path to the current input file (or '-' if reading from STDIN) |
+| filename |     Name of the current input file with extension (or '-') |
+| filestem |     Name of the current input file without extension (or '-') |
+| extension |    Extension of the current input file. |
+| dirname |      Name of the base directory of the current file (or '') |
+
+#### Examples:
+
 Adding the sequence number to the ID :
-> st set -i {id}_{num}
+
+```bash
+st set -i {id}_{num}
+```
+
 Counting the number of records per file in the input:
-> st count -k filename *.fasta
+
+```bash
+st count -k filename *.fasta
+```
 
 
-Sequence statistics. Usage: s:<variable>[:opts]
------------------------------------------------
-s:seqlen     Sequence length
-s:ungapped_len Sequence length without gaps (-)
-s:gc         GC content as percentage of total bases. Lowercase (=masked) letters
-             / characters other than ACGTU are not counted.
-s:count      Count occurrence one or more characters. Usage:
-             `s:count:<characters>`. Note that some characters (like '-') cannot
-             be specified in math expressions.
-s:exp_err    Expected errors for the whole sequence calculated based on quality
-             scores as the sum of all error probabilities.
 
-Example:
+### Sequence statistics. Usage: `s:<variable>[:opts]`
+
+
+| variable | description |
+| - | - |
+| s:seqlen |     Sequence length |
+| s:ungapped_len | Sequence length without gaps (-) |
+| s:gc |         GC content as percentage of total bases. Lowercase (=masked) letters  / characters other than ACGTU are not counted.|
+| s:count |      Count occurrence one or more characters. Usage:  `s:count:<characters>`. Note that some characters (like '-') cannot be specified in math expressions.|
+| s:exp_err |    Total number of errors expected in the sequence, calculated from the  quality scores as the sum of all error probabilities. For FASTQ, make sure to specify the correct format (--fmt) in case the scores are not in the Sanger/Illumina 1.8+ format.|
+
+#### Example:
+
 Get absolute GC content (not relative to sequence length):
-> st stat count:GC input.fa
+
+```bash
+st stat count:GC input.fa
+```
 
 
-Attributes. Usage: a:<name>
----------------------------
+
+### Attributes. Usage: `a:<name>`
+
 Attributes stored in FASTA/FASTQ headers in the form key=value
 
-Examples:
-Summarizing over an attribute in the FASTA header '>id size=3':
-> st count -k a:size seqs.fa
+#### Examples:
+
+Summarizing over an attribute in the FASTA header `>id size=3`:
+
+```bash
+st count -k a:size seqs.fa
+```
+
 Adding the sequence length to the header as attribute:
-> st . -a seqlen={s:seqlen} seqs.fa
+
+```bash
+st . -a seqlen={s:seqlen} seqs.fa
+```
 
 
-Entries of associated lists.. Usage: l:<field>
-----------------------------------------------
-Fields from associated lists. (-l argument). Specify either a column number e.g.
-{l:4}, or a column name ({l:<fieldname>}) if there is a header. With
+
+### Entries of associated lists. Usage: `l:<field>`
+
+Fields from associated lists. (`-l` argument). Specify either a column number
+e.g. `{l:4}`, or a column name (`{l:<fieldname>}`) if there is a header. With
             multiple -l arguments, the lists can be selected in the same order
 using
-            l:<field>, l2:<field>, l3:<field>, and so on.
+            `l:<field>`, `l2:<field>`, `l3:<field>`, and so on.
 
-Example:
+#### Example:
+
 Extracting sequences with coordinates stored in a BED file:
-> st trim -l coordinates.bed -0 {l:2}..{l:3} input.fa > output.fa
+
+```bash
+st trim -l coordinates.bed -0 {l:2}..{l:3} input.fa > output.fa
+```
 
 
-Math expressions. Usage: {{<expression>}}
------------------------------------------
+
+### Math expressions. Usage: `{{<expression>}}`
+
 Math expressions with variables. Common operators and functions can be used (+,
 -, *, /, %, ^, min, max, sqrt, abs, exp, trignometric functions, ...). Boolean
 expressions are possible with common operators and keywords (and/or/not/...).See
@@ -143,15 +171,31 @@ http://www.partow.net/programming/exprtk/ and
 https://github.com/ArashPartow/exprtk/blob/master/readme.txt for more
 information. Math expressions are also used by the 'filter' command.
 
-Examples:
+#### Examples:
+
 Setting a GC content attribute as fraction instead of percentage:
-> st . -p gc={{s:gc / 100}} seqs.fa
-Removing DNA sequences with more than 10% of ambiguous bases:
-> st filter 's:count:ATGC / s:seqlen >= 0.1' input.fa
-Selecting IDs with a certain pattern::
-> st filter ".id like 'AB*'" input.fa
-Selecting IDs from a list::
-> st filter -uml id_list.txt 'def(l:1)' seqs.fa
 
-
+```bash
+st . -p gc={{s:gc / 100}} seqs.fa
 ```
+
+Removing DNA sequences with more than 10% of ambiguous bases:
+
+```bash
+st filter 's:count:ATGC / s:seqlen >= 0.1' input.fa
+```
+
+Selecting IDs with a certain pattern::
+
+```bash
+st filter ".id like 'AB*'" input.fa
+```
+
+Selecting IDs from a list::
+
+```bash
+st filter -uml id_list.txt 'def(l:1)' seqs.fa
+```
+
+
+
