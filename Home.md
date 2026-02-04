@@ -1,3 +1,9 @@
+## Note
+
+**This is the documentation for version 0.3. It should be noted that it has some [unfixed bugs](https://github.com/markschl/seqtool/blob/main/CHANGELOG.md#important-bugfixes-), so the [newer version](https://markschl.github.io/seqtool-docs) should be used.**
+
+## Documentation for version 0.3.x 
+
 **Seqtool** is a  fast and flexible command line program for dealing with
 large amounts of biological sequences. It can read and write the
 **FASTA**, **FASTQ** and **QUAL** files, as well as **CSV** and other delimited files. It also handles different common compression formats out of the box.
